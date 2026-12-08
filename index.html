@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ME 110 Final Portfolio</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Concept: a drafting sheet that turns into a blueprint at night. Grid paper ground, hard-edged title block, safety-orange callouts. */
+:root{
+  --bg:#E6EEFA;
+  --grid:rgba(19,70,184,.10);
+  --surface:#FFFFFF;
+  --ink:#0A1F44;
+  --muted:#3F5578;
+  --rule:#A9BCDC;
+  --blue:#1346B8;
+  --blue-soft:#DCE8FB;
+  --gold:#FF5A1F;
+  --hero-bg:#0A1F44;
+  --hero-ink:#FFFFFF;
+  --hero-muted:#BFD0EE;
+  --accent-ink:#FFFFFF;
+  --shadow:#0A1F44;
+  --font-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Barlow Condensed','Barlow',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B2257;
+    --grid:rgba(190,215,255,.11);
+    --surface:#11306E;
+    --ink:#F1F6FF;
+    --muted:#B4C7E8;
+    --rule:#36589A;
+    --blue:#8FC0FF;
+    --blue-soft:#183E85;
+    --gold:#FF8447;
+    --hero-bg:#071840;
+    --hero-ink:#FFFFFF;
+    --hero-muted:#B4C7E8;
+    --accent-ink:#0A1F44;
+    --shadow:#050F2B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B2257;
+  --grid:rgba(190,215,255,.11);
+  --surface:#11306E;
+  --ink:#F1F6FF;
+  --muted:#B4C7E8;
+  --rule:#36589A;
+  --blue:#8FC0FF;
+  --blue-soft:#183E85;
+  --gold:#FF8447;
+  --hero-bg:#071840;
+  --hero-ink:#FFFFFF;
+  --hero-muted:#B4C7E8;
+  --accent-ink:#0A1F44;
+  --shadow:#050F2B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.6;
+  padding-block:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero-bg)}
+.wrap{max-width:980px;margin:0 auto}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hero-bg);border-bottom:4px solid var(--gold);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.nav ul{list-style:none;margin:0 auto;padding:0;max-width:980px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+.nav a{display:block;padding:13px 12px;font-family:var(--font-mono);font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--hero-muted);white-space:nowrap}
+.nav a:hover{color:var(--hero-ink);background:rgba(255,255,255,.08)}
+
+/* title block */
+.sheet{margin-top:32px;border:3px solid var(--ink);background:var(--surface);box-shadow:10px 10px 0 var(--shadow)}
+.sheet-head{padding:40px 36px 34px;background:var(--hero-bg);color:var(--hero-ink);border-bottom:6px solid var(--gold);position:relative}
+.eyebrow{font-family:var(--font-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(3rem,10vw,6.4rem);line-height:.92;margin:0 0 18px;letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance;color:var(--hero-ink)}
+.lede{margin:0;font-size:1.2rem;max-width:56ch;color:var(--hero-muted)}
+.tb{display:grid;grid-template-columns:repeat(3,1fr)}
+.tb div{padding:14px 22px 16px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);min-width:0}
+.tb div:nth-child(3n){border-right:0}
+.tb div:nth-last-child(-n+3){border-bottom:0}
+.tb dt{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}
+.tb dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.tb .grade{background:var(--gold);color:var(--accent-ink)}
+.tb .grade dt{color:var(--accent-ink)}
+.tb .grade dd{font-family:var(--font-head);font-size:3rem;font-weight:800;line-height:1}
+.tb .grade a{font-size:.95rem;font-weight:600;color:var(--accent-ink)}
+.howto{padding:14px 22px;font-size:1rem;color:var(--muted);margin:0;border-top:2px solid var(--ink)}
+
+/* sections */
+main section{padding:36px 32px 28px;margin-top:44px;background:var(--surface);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--shadow)}
+.code{font-family:var(--font-mono);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);background:var(--gold);display:inline-block;padding:3px 10px;margin:0 0 12px}
+h2{font-family:var(--font-head);font-weight:800;font-size:clamp(2.1rem,5.4vw,3.2rem);line-height:1;margin:0 0 16px;text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
+h3{font-family:var(--font-head);font-weight:700;font-size:1.55rem;text-transform:uppercase;letter-spacing:.02em;margin:34px 0 8px;color:var(--blue)}
+.label{font-family:var(--font-mono);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:30px 0 8px;display:block;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+p{margin:0 0 14px;max-width:68ch}
+ul,ol{margin:0 0 14px;padding-left:1.3rem;max-width:68ch}
+li{margin-bottom:6px}
+li::marker{color:var(--gold);font-weight:700}
+.claim{font-size:1.3rem;font-weight:600;line-height:1.4;max-width:58ch;margin-bottom:8px;padding:2px 0 2px 16px;border-left:6px solid var(--gold)}
+.limits{background:var(--blue-soft);border:2px dashed var(--blue);padding:16px 20px;max-width:none;margin-top:14px}
+.limits .label{margin-top:0;border:0;padding:0;color:var(--blue)}
+.limits p:last-child,.limits ul:last-child{margin-bottom:0}
+
+/* todo chip */
+.todo{display:inline;background:var(--gold);color:var(--accent-ink);padding:1px 8px;font-family:var(--font-mono);font-size:.82rem;white-space:normal}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:8px 0 20px;border:3px solid var(--ink);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:1rem}
+th,td{text-align:left;vertical-align:top;padding:11px 15px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-ink);background:var(--hero-bg);font-weight:700;border-bottom:0}
+tbody tr:nth-child(even) td{background:var(--blue-soft)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.tag{font-family:var(--font-mono);font-size:12px;font-weight:700;padding:3px 9px;border:2px solid var(--blue);color:var(--blue);background:var(--surface);white-space:nowrap;text-transform:uppercase;letter-spacing:.06em}
+.tag.strong{background:var(--blue);color:var(--surface)}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px;margin:18px 0 22px;align-items:start}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;height:auto;max-width:100%;border:3px solid var(--ink);background:var(--surface);box-shadow:6px 6px 0 var(--shadow)}
+figcaption{font-size:.95rem;color:var(--muted);margin-top:14px;line-height:1.45}
+figcaption b{font-family:var(--font-mono);font-weight:700;font-size:.8rem;letter-spacing:.06em;color:var(--accent-ink);background:var(--gold);padding:1px 7px;margin-right:4px}
+.figs.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+blockquote{margin:0 0 16px;padding:14px 20px;border:3px solid var(--ink);background:var(--blue-soft);max-width:68ch;font-size:1rem}
+blockquote p{margin:0 0 6px}
+blockquote p:last-child{margin-bottom:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two>div{min-width:0}
+.mono{font-family:var(--font-mono);font-size:.88em;font-weight:500;background:var(--blue-soft);padding:0 5px}
+
+/* grade */
+.gradebox{display:flex;flex-wrap:wrap;gap:24px;align-items:center;border:3px solid var(--ink);background:var(--hero-bg);color:var(--hero-ink);padding:20px 26px;margin:12px 0 24px}
+.gradebox .big{font-family:var(--font-head);font-weight:800;font-size:7rem;line-height:.85;color:var(--gold)}
+.gradebox p{margin:0;max-width:48ch;font-size:1.1rem}
+footer{margin:64px 0 56px;padding:16px 20px;background:var(--hero-bg);color:var(--hero-muted);border-top:6px solid var(--gold);font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+
+@media (max-width:720px){
+  body{font-size:17px}
+  .tb{grid-template-columns:1fr 1fr}
+  .tb div,.tb div:nth-last-child(-n+3){border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .tb div:nth-child(2n){border-right:0}
+  .tb div:nth-last-child(-n+2){border-bottom:0}
+  .two{grid-template-columns:1fr;gap:0}
+  .sheet{box-shadow:6px 6px 0 var(--shadow)}
+  .sheet-head{padding:28px 20px 24px}
+  main section{padding:26px 18px 20px;box-shadow:5px 5px 0 var(--shadow)}
+  .gradebox .big{font-size:5.4rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<nav class="nav" aria-label="Portfolio sections">
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#map">Evidence map</a></li>
+<li><a href="#clo-1">CLO 1</a></li>
+<li><a href="#clo-2">CLO 2</a></li>
+<li><a href="#clo-3">CLO 3</a></li>
+<li><a href="#clo-4">CLO 4</a></li>
+<li><a href="#clo-5">CLO 5</a></li>
+<li><a href="#clo-6">CLO 6</a></li>
+<li><a href="#sim">Application</a></li>
+<li><a href="#character">Character</a></li>
+<li><a href="#grade">Grade</a></li>
+</ul>
+</nav>
+
+<div class="wrap">
+
+<header class="sheet">
+<div class="sheet-head">
+<p class="eyebrow">Intro to Mechanical Engineering · Fall 2026</p>
+<h1>ME 110 Final Portfolio</h1>
+<p class="lede">What I built, decided and learned this semester, with the evidence for each claim and what I would build on next.</p>
+</div>
+<dl class="tb" style="margin:0">
+<div><dt>Student</dt><dd>Eli Swanson</dd></div>
+<div><dt>Program</dt><dd>Mechanical Engineering, South Dakota Mines, class of 2030</dd></div>
+<div><dt>Project</dt><dd>Balloon turkey for 1st graders, Team 9 "doce quadtro"</dd></div>
+<div><dt>Status</dt><dd>Final version, December 2026. Due Dec 8.</dd></div>
+<div><dt>Evidence</dt><dd>Photos, CAD, hand calculations, client email, flyer, notebook entries E07, E09, E10</dd></div>
+<div class="grade"><dt>Proposed grade</dt><dd>B</dd><a href="#grade">Read the justification</a></div>
+</dl>
+<p class="howto" style="border-top:1px solid var(--rule)">Each section gives a claim, the evidence, what I personally did, and what I would improve.</p>
+</header>
+
+<main>
+
+<section id="about">
+<span class="code">Professional identity</span>
+<h2>About me</h2>
+<p class="claim">I'm a first-year mechanical engineering student who likes taking things apart to see why they work.</p>
+<p>I picked mechanical engineering because I've always liked solving problems with things I could handle, starting with my RC cars and my drone. Job stability was the other reason. I think I'll end up in an aerospace job, but I haven't committed to that direction yet.</p>
+<p>This semester's main project was a balloon turkey for a 1st grade class at Wilson Elementary. My team (Team 9, "doce quadtro": Eli, Adrian, Hawk and Tuan) built a parade balloon whose wings flap when you pull a string. Most of the evidence below comes from that project.</p>
+<div class="two">
+<div>
+<span class="label">What I can do now</span>
+<ul>
+<li>Ask a client scoping questions and turn the answers into requirements (CLO 3)</li>
+<li>Work with my team in Onshape to model a part and simplify it so it prints and assembles easily (CLO 4, 5)</li>
+<li>Set a pass or fail test criterion before testing (CLO 5)</li>
+<li>Change a design when it fails, and say why (CLO 5)</li>
+</ul>
+</div>
+<div>
+<span class="label">What I'm still developing</span>
+<ul>
+<li>Carrying calculations through to measured numbers, such as the wing force in Milestone 6</li>
+<li>Recording measurements during tests</li>
+<li>Documenting meetings and commitments as I go</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="map">
+<span class="code">Overview</span>
+<h2>Evidence map</h2>
+<p>My own rating of how well the evidence supports each outcome. The sections below show the reasons.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Outcome</th><th>Main evidence</th><th>My rating</th></tr></thead>
+<tbody>
+<tr><td>CLO 1 · Develop as a student engineer</td><td>My Sep 16 plan for setbacks and career fair reflection (E07), taking ownership of parts and Designapalooza</td><td><span class="tag">Intermediate</span></td></tr>
+<tr><td>CLO 2 · Engineering fundamentals</td><td>Unit conversion and precision (E09), confidence check (E07), Milestone 6 moment of one wing</td><td><span class="tag">Intermediate</span></td></tr>
+<tr><td>CLO 3 · Scope human-centered problems</td><td>Criteria reflection (E10), my scoping email to the client and the requirements that came from her reply</td><td><span class="tag">Intermediate</span></td></tr>
+<tr><td>CLO 4 · Design decisions</td><td>Hinge versus pulley decision, hinge simplification, how we used AI</td><td><span class="tag">Intermediate</span></td></tr>
+<tr><td>CLO 5 · Build, test, iterate</td><td>Foam piece failure and fix, wing clearance, dropped skewer legs, 45° and safety checks</td><td><span class="tag">Intermediate</span></td></tr>
+<tr><td>CLO 6 · Document and communicate</td><td>Photos, Onshape model, hand sketches, client email, flyer, contribution record</td><td><span class="tag">Intermediate</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="clo-1">
+<span class="code">CLO 1</span>
+<h2>Develop as a student engineer</h2>
+<p class="claim">I took responsibility for specific parts of the team's work, and I wrote down how I would handle setbacks and what I still needed to learn.</p>
+<span class="label">Evidence</span>
+<ul>
+<li><b>My plan for setbacks (E07, Sep 16).</b> In my Engineering Futures reflection I named my warning sign as "cramming assignments the night before without understanding core concepts." My recovery action was to schedule daily study blocks and go to office hours as soon as I get stuck, with my academic advisor as my contact.</li>
+<li><b>Career Fair reflection (E07).</b> I wrote that talking through my skills showed I need more project experience to strengthen my r&eacute;sum&eacute;, and that recruiters stressed teamwork as much as technical ability.</li>
+<li><b>Responsibilities I took on.</b> I wrote to our client, researched the parts and submitted our parts request, worked on the hinge model in Onshape with my team, and tested the finished turkey. In class I told the team I would handle finding the parts and requesting them, and that I would take responsibility for Designapalooza.</li>
+<li><b>Professional communication.</b> My email to the client is in the <a href="#clo-3">CLO 3 section</a>.</li>
+</ul>
+<div class="limits">
+<span class="label">Limits and next steps</span>
+<ul>
+<li>Key dates: parts request submitted Nov 3 (Fig. 11); hinge modeled the week before Thanksgiving break.</li>
+<li>The three portfolio-period consultations aren't documented. I did ask for help on a few occasions, but I didn't record those conversations, so I'm not counting them as evidence. This is the main reason I'm proposing a B.</li>
+</ul>
+</div>
+</section>
+
+<section id="clo-2">
+<span class="code">CLO 2</span>
+<h2>Apply engineering fundamentals</h2>
+<p class="claim">I can convert units, check a result a second way, and report only the precision my instrument supports. I set up the moment problem for my own wing and solved it in terms of the pull force <span class="mono">F</span>.</p>
+
+<h3>Measurement and units (E09, Sep 22)</h3>
+<p>In "From Measurement to Representation" I predicted a measurement, took it, converted it, and checked the conversion outside the spreadsheet. The data is from a stack of 20 sticks, in my row of the team workbook.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Step</th><th>What I recorded</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Predict</td><td>Stack height of 1.8 in, or 0.09 in per stick (1.8 &divide; 20), before measuring</td><td>Estimating first shows whether the measurement is plausible</td></tr>
+<tr><td>Measure</td><td>1.8 in, with a ruler resolution of 1/16 in</td><td>The ruler's smallest division limits the precision</td></tr>
+<tr><td>Verify by hand</td><td>1.8 in &times; 25.4 mm/in = 45.72 mm, which matched my Excel cell (E12*25.4)</td><td>Checks that Excel did not just produce a plausible number</td></tr>
+<tr><td>Report</td><td>46 mm (2 significant figures), not 45.72 mm</td><td>1/16 in is about 1.6 mm, so Excel's extra decimals overclaim accuracy</td></tr>
+<tr><td>Excel formulas</td><td>Division, unit conversion, ABS() of the difference between estimate and measurement (0), and AVERAGE(), each with the relationship it represents</td><td>Formulas keep the relationship between quantities, not just the answer</td></tr>
+</tbody>
+</table>
+</div>
+<p>I also wrote that I need physical calipers for more precision on a thickness this small.</p>
+
+<h3>Checking my own confidence (E07, Sep 16)</h3>
+<p>I recorded a time I assumed a calculation was correct without double-checking units, then found the error in peer review. My habit going forward: verify results with physical test data or peer checks before finalizing a design.</p>
+
+<h3>Applying it to my design (Milestone 6)</h3>
+<p>Find the moment on the wing pivots and the force needed to pull the wings from 30&deg; below to 30&deg; above the positive x axis. Solve for one wing and multiply by 2.</p>
+<figure style="max-width:620px">
+<img src="img/fbd-one-wing.jpg" alt="Handwritten free body diagram of one wing: a 20 centimeter arm at 30 degrees about a pivot, horizontal force F at the tip, moment M sub O equals 0.10 F newton meters at plus and minus 30 degrees, zero at 0 degrees, and 0.20 F for two wings" loading="lazy">
+<figcaption><b>Fig. 1</b> Free body diagram of one wing, from my Milestone 6 work.</figcaption>
+</figure>
+<ul>
+<li>Drew one wing as a 20 cm (0.20 m) arm about the pivot O, with the pull force <span class="mono">F</span> acting horizontally at the tip (<span class="mono">dy = 10 cm</span>, <span class="mono">dx = 17.32 cm</span>).</li>
+<li>Used <span class="mono">M<sub>O</sub> = F d sin θ</span>. At ±30° that gives <span class="mono">M<sub>O</sub> = F(0.20)sin 30° = 0.10F N·m</span>. At 0° it gives zero.</li>
+<li>Doubled it for two wings: <span class="mono">M<sub>total</sub> = 0.20F N·m</span>.</li>
+<li>Wrote my takeaways: the moment is largest at ±30°, zero at 0°, and I need to measure <span class="mono">F</span> to get an exact moment.</li>
+</ul>
+
+<div class="limits">
+<span class="label">Limits and next steps</span>
+<ul>
+<li>Next step: measure the pull force <span class="mono">F</span> and the wing's weight to get a numeric force.</li>
+<li>The model assumes a horizontal pull. A fuller version would add the string's angle and the wing's weight, and carry signs, since the moments at +30° and −30° turn the wing in opposite directions.</li>
+<li>E09 is a class exercise on units and precision. The Milestone 6 sketch is where I applied the same thinking to my own design.</li>
+</ul>
+</div>
+</section>
+
+<section id="clo-3">
+<span class="code">CLO 3</span>
+<h2>Scope human-centered engineering problems</h2>
+<p class="claim">Before we designed anything, I asked our client what she needed.</p>
+<span class="label">Earlier practice (E10, Sep 28)</span>
+<p>In the Design-Process Diagnostic, I first judged the team that built the longest strip across the room as doing "best," using total length as my criterion. After the reveal I wrote why that comparison was misleading: every team had different challenges. My conclusion was that criteria define what success actually means, and without shared, explicit criteria you can't validly compare competing designs. In Round 2 my paired team assumed there were no rules beyond finishing the assignment, and the problem description didn't state any.</p>
+<span class="label">My part</span>
+<p>I wrote and sent the scoping email to the 1st grade teacher at Wilson Elementary, Mrs. Matthew, on behalf of Team 9. I asked:</p>
+<blockquote>
+<ul style="margin:0">
+<li>Do you want us to design and build the balloon, or only design it?</li>
+<li>What is the theme, approximate weight and size?</li>
+<li>Who is the final user? Is it a demonstration, or will students use it hands-on?</li>
+<li>Are there material restrictions?</li>
+<li>Where will it be used, carried, stored and supervised?</li>
+<li>Are there specific learning values you want built in?</li>
+</ul>
+</blockquote>
+<p>Her reply (Thursday, Oct 29): the balloon should be an animal, because their reading unit is about animals. Students will hold it and walk with it in a mini parade right before Thanksgiving break, so it has to be big enough to see but small enough for them to manage. There are no material limits except tools that aren't suitable for 1st graders.</p>
+<span class="label">Requirements and how they shaped the design</span>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Source</th><th>Requirement</th><th>What we did</th></tr></thead>
+<tbody>
+<tr><td>Client reply</td><td>Animal theme from the reading unit</td><td>Turkey, chosen by the team in a brainstorming session</td></tr>
+<tr><td>Client reply</td><td>Visible in a parade, held by 1st graders</td><td>Balloons on a paint stick that a child can hold</td></tr>
+<tr><td>Client reply</td><td>No tools unsuitable for 1st graders</td><td>Safe parts for small hands. We left out the sharp skewer legs.</td></tr>
+<tr><td>Project requirement</td><td>Teach children an engineering idea</td><td>Visible mechanism: wings flap when a string is pulled</td></tr>
+<tr><td>Team requirement</td><td>Easy for children to assemble</td><td>Simplified the hinge from three knuckles per side to one</td></tr>
+</tbody>
+</table>
+</div>
+<div class="limits">
+<span class="label">Limits and next steps</span>
+<ul>
+<li>The teacher didn't give an exact size or weight, or answer the storage, supervision and learning-value questions. The team made reasonable assumptions for those.</li>
+<li>Ease of assembly is our own judgment from building it. The next step would be to try it with children.</li>
+<li>E10 was a class exercise with a paired team.</li>
+</ul>
+</div>
+</section>
+
+<section id="clo-4">
+<span class="code">CLO 4</span>
+<h2>Develop and justify design decisions</h2>
+<p class="claim">We chose the simpler mechanism for stated reasons, and I worked on the model of the part we chose.</p>
+
+<h3>Hinge or pulley</h3>
+<p>The team considered a wing hinge and a pulley system. We chose the hinge. The pulley needed difficult string routing and harder 3D printing, and the hinge fit our time frame. We judged the hinge to be effective for what the turkey needed to do. I took part in the group discussion that weighed the pros and cons. This was a team decision.</p>
+<p>We chose between the two by reasoning. A side-by-side test is a next step, and our flyer says so.</p>
+
+<h3>Hinge simplification</h3>
+<p>Our first hinge model had three interlocking knuckles on each side. We changed it to a single knuckle on each side and printed that version. The single knuckle fit the paint stick better and was simpler to assemble and to print. The whole team helped model the Onshape file, and I worked on the hinge model. We did this the week before Thanksgiving break.</p>
+<p>On Sep 16 (E07) I named "lacking documented CAD modeling work" as a gap in my evidence. The hinge model is CAD work I took part in.</p>
+<div class="figs">
+<figure>
+<img src="img/hinge-sketch.png" alt="Hand sketch of two hinge designs, each leaf about 0.5 inch wide and 1 inch long, with screw holes marked optional" loading="lazy">
+<figcaption><b>Fig. 2</b> Hand sketch of the hinge. Each leaf is about 0.5 in by 1 in, and the screw holes are optional. Drawn by Tuan.</figcaption>
+</figure>
+<figure>
+<img src="img/hinge-onshape.png" alt="Onshape model of a hinge with two flat leaves joined at a barrel pivot, with a mate connector at the pivot" loading="lazy">
+<figcaption><b>Fig. 3</b> Onshape model of the hinge, two leaves joined at a pivot.</figcaption>
+</figure>
+</div>
+
+<h3>How we used AI</h3>
+<ul>
+<li><b>Brainstorming.</b> AI gave us many ideas for how the wings could move. We went with our own hinge-and-string idea.</li>
+<li><b>Shopping.</b> I used AI to find the most cost-effective options on Amazon. I chose the items.</li>
+<li><b>Flyer.</b> AI helped us create the Designapalooza flyer.</li>
+</ul>
+</section>
+
+<section id="clo-5">
+<span class="code">CLO 5</span>
+<h2>Build, test and iterate</h2>
+<p class="claim">The first working version had problems. I found two of them and we fixed them.</p>
+
+<span class="label">What changed, and why</span>
+<ol>
+<li><b>Wing shape.</b> We had to change the planned wing shape to get around the balloons. I cut the wings on the final prototype to give them clearance.</li>
+<li><b>Foam piece on top of the stick.</b> With the foam piece, the left wing would not go back down without my hands. I decided the foam was catching the string and that smooth plastic would run better. We replaced it with a plastic string guide. I identified the problem and made the call. Hawk designed and printed the part.</li>
+<li><b>Skewer legs.</b> I proposed leaving out the bamboo skewers we had bought for legs, because a child could get hurt. The cost is that the turkey looks less like a turkey without legs.</li>
+<li><b>Hinge.</b> Simplified from three knuckles to one (see CLO 4).</li>
+</ol>
+<div class="figs">
+<figure>
+<img src="img/wing-mechanism.jpg" alt="String-driven cardboard wings spread open on either side of a block of black foam, held in a hand" loading="lazy">
+<figcaption><b>Fig. 4</b> Wing mechanism prototype with string-driven cardboard wings, Nov 17.</figcaption>
+</figure>
+<figure>
+<img src="img/build-foam-top.jpg" alt="Prototype with a piece of black foam on top of a paint stick, a gold balloon, a dark balloon with a googly eye, and cardboard wing pieces on the table" loading="lazy">
+<figcaption><b>Fig. 5</b> Prototype with the foam piece on top of the stick, the piece we later replaced. Cardboard wing pieces and the skewers we didn't use are on the table.</figcaption>
+</figure>
+<figure>
+<img src="img/string-guide-side.jpg" alt="Small white 3D-printed U-shaped clip with a loop on one end, held on a fingertip" loading="lazy">
+<figcaption><b>Fig. 6</b> The plastic string guide that replaced the foam, side view. Designed and printed by Hawk.</figcaption>
+</figure>
+<figure>
+<img src="img/string-guide-top.jpg" alt="The same small white 3D-printed part seen from above as a flat square with a small tab, held in a palm" loading="lazy">
+<figcaption><b>Fig. 7</b> The same string guide from above.</figcaption>
+</figure>
+<figure>
+<img src="img/parts-order.jpg" alt="Inflated tan balloon, a bag of balloons, and a box of 6 inch bamboo skewers on a table" loading="lazy">
+<figcaption><b>Fig. 8</b> Parts I researched and requested. Balloons and 6 in bamboo skewers are shown (the skewers were later left out as legs). The full list is in Fig. 9 and Fig. 10, and the request is in Fig. 11.</figcaption>
+</figure>
+<figure>
+<img src="img/cart-1.jpg" alt="Shopping cart screenshot showing a 25 pack of 12 inch paint stir sticks for $5.99, 55 assorted natural feathers for $7.99, and 60 brown balloons for $5.99" loading="lazy">
+<figcaption><b>Fig. 9</b> Cart screenshot, Nov 3, items 1 to 3: paint stir sticks ($5.99), assorted feathers ($7.99), brown balloons ($5.99).</figcaption>
+</figure>
+<figure>
+<img src="img/cart-2.jpg" alt="Shopping cart screenshot showing 500 black googly eyes for $4.99, a 100 pack of 6 inch bamboo skewers for $4.98, and 30 sheets of brown cardstock for $7.99" loading="lazy">
+<figcaption><b>Fig. 10</b> Cart screenshot, Nov 3, items 4 to 6: googly eyes ($4.99), 6 in bamboo skewers ($4.98), brown cardstock ($7.99). The six items come to $37.93 before tax. These show my cart. The ME main office placed the actual order from the form I submitted (Fig. 11).</figcaption>
+</figure>
+<figure>
+<img src="img/form-confirmation.jpg" alt="Microsoft Forms confirmation email dated Nov 3, 2026 at 10:35 PM, thanking the student for filling out the ME 110 Group Projects form" loading="lazy">
+<figcaption><b>Fig. 11</b> Confirmation that I submitted the ME 110 group projects form, Nov 3, 10:35 PM. The ME main office ordered the parts from this form. The confirmation doesn't show what I entered.</figcaption>
+</figure>
+</div>
+
+<span class="label">Tests</span>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Test</th><th>Pass criterion</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Wing range of motion</td><td>Hinges allow at least 45° of movement, or we choose a new design</td><td>The wings moved far past 45°. I didn't measure the exact angle because the margin was so large.</td></tr>
+<tr><td>Smoothness of operation</td><td>Wings move and come back down freely</td><td>Failed with the foam piece (left wing stuck). Passed after the plastic guide.</td></tr>
+<tr><td>Safety for children</td><td>Nothing sharp or harmful after about 5 minutes of hands-on handling</td><td>Nothing found. We also left out the skewer legs.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="limits">
+<span class="label">Limits and next steps</span>
+<ul>
+<li>I judged the 45° result visually, and the margin was large. A future test would record the angle.</li>
+<li>The safety check was a hands-on inspection of about five minutes.</li>
+<li>We haven't tested the turkey with 1st graders.</li>
+</ul>
+</div>
+</section>
+
+<section id="clo-6">
+<span class="code">CLO 6</span>
+<h2>Document and communicate engineering learning</h2>
+<p class="claim">I can show who did what and where the evidence is.</p>
+<span class="label">Audiences</span>
+<ul>
+<li><b>Client.</b> The scoping email in CLO 3.</li>
+<li><b>Visitors at Designapalooza (not held yet).</b> A one-page flyer with the need, the design decision and what we would improve. The flyer is shown below (Fig. 12). It states what is still unresolved, including that the foam piece was temporary and that we didn't test the hinge against the pulley.</li>
+<li><b>Instructor and employers.</b> This portfolio.</li>
+</ul>
+<figure style="max-width:520px"><img src="img/flyer.jpg" alt="Designapalooza flyer for the balloon turkey: title, how it works, status, the educational need, what 1st graders need, a design decision, what we would improve, and what to ask us about" loading="lazy"><figcaption><b>Fig. 12</b> Our Designapalooza flyer. It lists what is still unresolved, including that the foam piece was temporary.</figcaption></figure>
+<span class="label">Contribution record</span>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Work</th><th>Who</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Client scoping email</td><td>Eli</td><td>Email text in CLO 3</td></tr>
+<tr><td>Turkey concept, size, hinge over pulley</td><td>Team, Eli took part in the discussions</td><td>Group brainstorming and discussion</td></tr>
+<tr><td>Parts research and request (the ME main office placed the order)</td><td>Eli</td><td>Fig. 8 to Fig. 11 (six items, Nov 3)</td></tr>
+<tr><td>Hinge CAD</td><td>Whole team on the Onshape file. Eli worked on the hinge model. Week before Thanksgiving break.</td><td>Fig. 2, Fig. 3</td></tr>
+<tr><td>Dropping the skewer legs</td><td>Eli proposed it</td><td>Fig. 5, Fig. 8</td></tr>
+<tr><td>Diagnosing the foam problem, cutting wings for clearance</td><td>Eli</td><td>Fig. 4, Fig. 5</td></tr>
+<tr><td>String guide design and print</td><td>Hawk</td><td>Fig. 6, Fig. 7</td></tr>
+<tr><td>Wing angle and safety testing</td><td>Eli, with the team</td><td>Tests table in CLO 5</td></tr>
+<tr><td>Designapalooza</td><td>Eli took responsibility. The flyer is made, with AI help. The event hasn't happened yet.</td><td>Flyer</td></tr>
+</tbody>
+</table>
+</div>
+<div class="limits">
+<span class="label">Reflection and limits</span>
+<p>Next time I would record test measurements, test with real 1st graders, log commitments as I make them, and carry the Milestone 6 calculation through to measured values. The flyer lists our own next steps: foam balls instead of balloons, and a smoother hinge system or a pulley system.</p>
+
+</div>
+</section>
+
+<section id="sim">
+<span class="code">Application</span>
+<h2>Applying what I learned</h2>
+<p class="claim">I used ideas from class on a real client's problem and then on a physical build.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Idea from class</th><th>Where I applied it</th><th>Section</th></tr></thead>
+<tbody>
+<tr><td>Criteria define what success means (E10)</td><td>I asked the client what she needed before we designed anything.</td><td><a href="#clo-3">CLO 3</a></td></tr>
+<tr><td>Free body diagrams and moments</td><td>I drew one wing's forces and worked out the moment about its pivot at three positions.</td><td><a href="#clo-2">CLO 2</a></td></tr>
+<tr><td>Weighing design alternatives</td><td>The team compared a hinge and a pulley, and I helped simplify the hinge so it prints and assembles easily.</td><td><a href="#clo-4">CLO 4</a></td></tr>
+<tr><td>Test against a criterion, then revise</td><td>We tested the wings against a 45&deg; criterion, replaced the foam piece that kept catching the string, and cut the wings for clearance.</td><td><a href="#clo-5">CLO 5</a></td></tr>
+<tr><td>Design for the people who use it (E07)</td><td>I proposed leaving out the sharp skewer legs so a 1st grader couldn't get hurt.</td><td><a href="#character">CH1</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>The syllabus describes the semester design project as Literacy Marionettes: each team designs and builds a product with movement and joints for a school or community partner. Our balloon turkey for a 1st grade class is our team's version of that project.</p>
+<p>My notebook also holds the Stories in Motion Milestone 1 reading on Centaur Design (Oct 7). My Milestone 6 work was on the turkey's wings.</p>
+</section>
+
+<section id="character">
+<span class="code">Character</span>
+<h2>Character development</h2>
+<p>I'm claiming all four practices.</p>
+
+<h3>CH1 · Compassionate responsibility</h3>
+<p>We planned to use sharp bamboo skewers as the turkey's legs. I raised the idea of leaving them out so a 1st grader couldn't get hurt, and the team agreed. The cost was real: the turkey looks less like a turkey without legs. I decided that was worth it. This links to Fig. 5 and Fig. 8. On Sep 16 (E07) I had written that designing purely to spec, without considering end-user accessibility or environmental impact, can cause product failure or safety risks.</p>
+
+<h3>CH2 · Adaptive perseverance</h3>
+<p>When the foam piece kept catching the string and the left wing wouldn't come back down, I decided to stop making the foam work and switch to a smooth plastic guide. I also cut the wings on the final prototype so they cleared the balloons. The foam change came from what I saw during testing. This links to Fig. 5 through Fig. 7.</p>
+
+<h3>CH3 · Patient judgment</h3>
+<p>Three moments show me stopping to look for evidence before deciding:</p>
+<ul>
+<li><b>Milestone 6.</b> In my wing sketch I wrote that I need to measure <span class="mono">F</span> to get an exact moment. I solved the moment in terms of <span class="mono">F</span> and left the value open instead of inventing a number I couldn't support.</li>
+<li><b>E10 (Sep 28).</b> I first picked the "best" team by total length. After the reveal I wrote that the comparison was misleading because every team had different challenges, and that without shared criteria you can't validly rank designs.</li>
+<li><b>Hinge or pulley.</b> I took part in the group discussion that weighed the pros and cons of each mechanism before we chose the hinge.</li>
+</ul>
+<div class="limits">
+<span class="label">Limits and next steps</span>
+<p>Next step: measure <span class="mono">F</span> to close out the moment. E10 was a class exercise, and the hinge choice rested on team reasoning.</p>
+</div>
+
+<h3>CH4 · Accountable practice</h3>
+<p>In class I told my team I would handle finding the parts and requesting them and that I would take responsibility for Designapalooza, and I followed through on the parts request and the flyer. Designapalooza itself hasn't happened yet. On Sep 16 (E07) I had also written a plan for getting back on track when I fall behind, and I asked for help on a few occasions.</p>
+<div class="limits">
+<span class="label">Limits and next steps</span>
+<p>I don't have a written log of when I made these commitments. I would keep one going forward.</p>
+</div>
+</section>
+
+<section id="grade">
+<span class="code">Proposed grade</span>
+<h2>Proposed final grade and why</h2>
+<div class="gradebox">
+<div class="big" aria-label="Proposed grade B">B</div>
+<p>My evidence is strongest for CLOs 3, 4 and 5, and I'm still building depth in CLOs 1, 2 and 6. The required consultations aren't documented, which keeps me at a B.</p>
+</div>
+
+<span class="label">Why not an A</span>
+<p>The assignment says all three portfolio-period consultations must be completed to maintain an A. I asked for help on a few occasions, but I didn't document it, so I'm not claiming an A.</p>
+
+<span class="label">Why a B</span>
+<ul>
+<li>I scoped the problem with the client myself (CLO 3).</li>
+<li>Our design choices have stated reasons, and I worked on the hinge model (CLO 4).</li>
+<li>I tested against a criterion, found real failures and fixed them, and I can show who did what (CLO 5).</li>
+<li>I wrote down how I would handle setbacks and took on specific project responsibilities (CLO 1, CH4).</li>
+</ul>
+
+<span class="label">Consequential limitations</span>
+<ul>
+<li>CLO 2 rests on a units-and-precision exercise (E09) and a moment calculation in terms of <span class="mono">F</span> (Milestone 6).</li>
+<li>The 45° check was visual and the safety check was a hands-on inspection.</li>
+<li>No testing with 1st graders yet, and no side-by-side test of the hinge and the pulley.</li>
+</ul>
+
+<span class="label">Areas for continued development</span>
+<ul>
+<li>Finish quantitative analysis and carry it through to numbers I can check.</li>
+<li>Record measurements during tests.</li>
+<li>Keep a written log of commitments and meetings.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>Eli Swanson · ME 110 · South Dakota Mines · December 2026</footer>
+</div>
+</body>
+</html>
